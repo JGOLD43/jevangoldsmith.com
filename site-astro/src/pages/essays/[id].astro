@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import {
+  essayReadingMinutes,
+  essaySubtitle,
+  essayTitle,
+  extractEssayParagraphs,
+  formatUsDate,
+  renderEssayBody
+} from '../../lib/essay-text';
+
+// One static page per published essay. Ordering and the wrap-around "Next"
+// link match the approved mockup's build script exactly.
+export async function getStaticPaths() {
+  const essays = await getCollection('essays', ({ data }) => data.status === 'published');
+  const sorted = [...essays].sort((a, b) =>
+    String(b.data.date).localeCompare(String(a.data.date))
+  );
+  return sorted.map((entry, index) => {
+    const nextEntry = sorted[index + 1] ?? sorted[0];
+    return {
+      params: { id: entry.id },
+      props: {
+        essay: entry.data,
+        next: {
+          id: nextEntry.id,
+          title: essayTitle(nextEntry.data.title)
+        }
+      }
+    };
+  });
+}
+
+const { essay, next } = Astro.props;
+const essayId = Astro.params.id as string;
+
+const paragraphs = extractEssayParagraphs(essay.content);
+const title = essayTitle(essay.title);
+const subtitle = essaySubtitle(essay.title, essay.subtitle);
+const minutes = essayReadingMinutes(paragraphs);
+const dateLabel = formatUsDate(essay.date);
+const description = subtitle || paragraphs[0].slice(0, 150);
+const bodyHtml = renderEssayBody(paragraphs);
+
+const shareUrl = `https://jevangoldsmith.com/essays/${essayId}`;
+const xShareUrl = `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(shareUrl)}`;
+const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+const showNext = next.id !== essayId;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · Jevan Goldsmith</title>
+<meta name="description" content={description}>
+<style is:inline>
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:.18s cubic-bezier(.4,0,1,1) both vt-out}
+::view-transition-new(root){animation:.36s cubic-bezier(.2,.8,.2,1) .04s both vt-in}
+@keyframes vt-out{to{opacity:0;transform:scale(.985)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.15s!important}}
+:root{color-scheme:dark}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0);z-index:10;animation:grow linear both;animation-timeline:scroll(root)}
+@keyframes grow{to{transform:scaleX(1)}}
+@supports not (view-transition-name:none){.wrap>*{animation:rise .38s cubic-bezier(.2,.8,.2,1) both}.wrap>*:nth-child(2){animation-delay:.03s}.wrap>*:nth-child(3){animation-delay:.06s}.wrap>*:nth-child(n+4){animation-delay:.09s}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0a0a0a}
+body{background:#0a0a0a;color:#fafafa;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.bar{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar-in{max-width:1040px;margin:0 auto;padding:12px max(4vw,20px);display:flex;align-items:center;justify-content:space-between}
+.me{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:rgba(255,255,255,.85);padding:4px 12px 4px 4px;margin-left:-4px;border-radius:999px;transition:background .15s,color .15s}
+.me:hover{background:rgba(255,255,255,.08);color:#fff}
+.me img{width:32px;height:32px;border-radius:50%;display:block}
+.subbtn{background:#ececec;color:#0a0a0a;font-weight:600;font-size:15px;padding:8px 18px;border-radius:10px;transition:background .12s,transform .08s}
+.subbtn:hover{background:#fff}.subbtn:active{transform:scale(.96)}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(40px,5.5vw,80px) max(4vw,20px) 96px}
+h1{font-size:clamp(36px,4.6vw,62px);line-height:1.08;letter-spacing:-.03em;font-weight:700;max-width:20ch;text-wrap:balance}
+.sub{margin-top:clamp(16px,1.8vw,24px);font-size:clamp(19px,1.9vw,26px);color:rgba(255,255,255,.6);line-height:1.35}
+.byline{margin-top:clamp(28px,3.2vw,44px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.by{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px);flex-wrap:wrap;font-size:clamp(15px,1.25vw,18px);color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+.by span{display:flex;align-items:center;gap:7px}
+.by .who{color:#fff;gap:10px}
+.by .who img{width:36px;height:36px;border-radius:50%;display:block}
+.by svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none}
+.share{display:flex;gap:6px}
+.share a{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:rgba(255,255,255,.75);transition:background .15s,color .15s}
+.share a:hover{background:rgba(255,255,255,.08);color:#fff}
+.share svg{width:22px;height:22px;fill:currentColor}
+.body{max-width:680px}
+.body ul{margin:1.15em 0;padding-left:1.2em}
+.body li{margin-top:.5em;padding-left:.3em}
+.body li::marker{color:rgba(255,255,255,.4)}
+.body{margin-top:clamp(36px,5vw,56px);font-size:clamp(17px,1.9vw,19px);line-height:1.75;color:rgba(255,255,255,.88)}
+.body p+p{margin-top:1.15em}
+.end{margin-top:72px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:rgba(255,255,255,.55)}
+.end a{color:#fff}
+.end a:hover{text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body><div class="progress" aria-hidden="true"></div>
+<header class="bar"><div class="bar-in"><a class="me" href="/#essays" style="view-transition-name:back"><img src="/redesign/p/profile-232.avif" alt="">Jevan Goldsmith</a><a class="subbtn" href="/#newsletter">Subscribe</a></div></header>
+<main class="wrap">
+<h1 style={`view-transition-name:t-${essayId}`}>{title}</h1>{subtitle && <p class="sub">{subtitle}.</p>}
+<div class="byline"><div class="by"><span class="who"><img src="/redesign/p/profile-232.avif" alt="">Jevan Goldsmith</span><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>{dateLabel}</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>{minutes} min read</span></div><div class="share"><a href={xShareUrl} aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20Z"/></svg></a><a href={linkedInShareUrl} aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3h.1c.4-.7 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.6V19Z"/></svg></a></div></div>
+<article class="body" set:html={bodyHtml}></article>
+<div class="end"><a href="/#newsletter">Get the next one by email →</a>{showNext && <span>Next: <a href={`/essays/${next.id}`}>{next.title}</a></span>}</div>
+</main>
+<script type="speculationrules" is:inline>{"prerender":[{"source":"document","where":{"href_matches":"/essays/*"},"eagerness":"moderate"}]}</script>
+</body>
+</html>
