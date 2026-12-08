@@ -1,0 +1,34 @@
+---
+import { MONTHS, YEARS, SITE_COMMITS, APP_COMMITS, CHART_MAX, fmt } from '../../lib/home-data';
+
+const yaxis = [CHART_MAX, CHART_MAX / 2, 0]
+  .map((v) => `<span style="top:${(1 - v / CHART_MAX) * 100}%">${fmt(v)}</span>`)
+  .join('');
+const grid = [0, 50, 100].map((t) => `<div class="grid-l" style="top:${t}%"></div>`).join('');
+const cols = MONTHS.map((m, i) => {
+  const s = SITE_COMMITS[i];
+  const a = APP_COMMITS[i];
+  const t = s + a;
+  const tip = `<b>${m} ${YEARS[i]}</b><br>${fmt(t)} commits${a ? `<br><i>${fmt(s)} site · ${fmt(a)} app</i>` : ''}`;
+  return `<div class="col"><div class="tip">${tip}</div><div class="stack"><div class="seg app${a ? ' min' : ''}" style="height:${((a / CHART_MAX) * 100).toFixed(2)}%"></div><div class="seg site${s ? ' min' : ''}" style="height:${((s / CHART_MAX) * 100).toFixed(2)}%"></div></div><span class="xlab" data-s="${m[0]}">${m}</span></div>`;
+}).join('');
+---
+
+<section class="card chart">
+  <div class="chart-head">
+    <div class="big"><span id="total">1,268</span><small>commits in 12 months</small></div>
+    <div class="select" id="sel">
+      <button class="select-btn" type="button"><span id="selLbl">All projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu">
+        <button class="on" data-v="all"><span>All projects</span><span class="n">1,268</span><span class="ck">✓</span></button>
+        <button data-v="site"><span>jevangoldsmith.com</span><span class="n">1,243</span><span class="ck">✓</span></button>
+        <button data-v="app"><span>JGOLD app</span><span class="n">25</span><span class="ck">✓</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="plot"><div class="yaxis" id="yaxis" set:html={yaxis}></div><div class="bars" id="bars" set:html={grid + cols}></div></div>
+  <div class="chart-foot">
+    <div class="legend"><span><i class="sw"></i>Website</span><span><i class="sw h"></i>JGOLD app</span></div>
+    <label class="chk on" id="chk"><i><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></i>Show app updates</label>
+  </div>
+</section>

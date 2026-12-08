@@ -1,50 +1,148 @@
 ---
-import Base from '../layouts/Base.astro';
-import EssayPicks from '../components/EssayPicks.astro';
-import NewsletterSignup from '../components/NewsletterSignup.astro';
-import { publishedEssays, selectedEssays, essayUrl, essayDescription, essayDate, readingMinutes } from '../lib/essays';
-import { NOW_SECTIONS, NOW_LAST_UPDATED } from '../lib/now-location';
-import '../styles/publication.css';
-const featured = selectedEssays[0] || publishedEssays[0];
+import homeCss from '../styles/home.css?raw';
+import Chart from '../components/home/Chart.astro';
+import Projects from '../components/home/Projects.astro';
+import Essays from '../components/home/Essays.astro';
+import Photos from '../components/home/Photos.astro';
+import { SOCIAL_X, SOCIAL_LINKEDIN, SOCIAL_INSTAGRAM } from '../lib/home-data';
 ---
-<Base title="Jevan Goldsmith — Essays on attention, work & life" description="Essays by Jevan Goldsmith on attention, culture and starting again. Explore the writing, books, projects and a monthly letter." canonical="https://jevangoldsmith.com/" pageType="WebSite" bodyClass="publication-home">
-  <main class="publication">
-    <header class="publication-intro">
-      <div>
-        <p class="eyebrow">Jevan Goldsmith · Essays & a monthly letter</p>
-        <h1>A place to think<br />things through.</h1>
-        <p class="lead">I’m Jevan. I write about attention, how we work, and the way we move through life. I’m also starting a pet food business, reading, and making things.</p>
-        <div class="reading-links"><a class="primary-link" href="/start-here.html">Start reading <span aria-hidden="true">→</span></a><a class="text-link" href="/about.html">A little about me</a></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jevan Goldsmith</title>
+<meta name="description" content="Jevan Goldsmith: building a pet food factory, the JGOLD app and this website. Photos from the road.">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/redesign/p/hero-1280.avif 1280w, /redesign/p/hero-1920.avif 1920w, /redesign/p/hero-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+<style set:html={homeCss}></style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><img src="/redesign/p/hero-1920.avif" srcset="/redesign/p/hero-1280.avif 1280w, /redesign/p/hero-1920.avif 1920w, /redesign/p/hero-2560.avif 2560w" sizes="100vw" width="1920" height="1280" alt="" fetchpriority="high"></div>
+
+<div class="shell" id="about">
+  <aside class="side">
+    <div class="side-inner">
+      <div class="avatar"><img src="/redesign/p/profile-232.avif" width="116" height="116" alt="Jevan Goldsmith"></div>
+      <h2 class="name">Jevan Goldsmith</h2>
+      <p class="lede">I coordinate projects by day and build things by night. Now I'm starting a <b>pet food factory</b>.</p>
+      <p class="lede">Based in Forest Glen, Queensland. <b>7</b> countries, <b>122</b> books, <b>1,268</b> commits.</p>
+      <p class="lede">Join my <a class="u" href="#newsletter">newsletter</a>: one email a month on building, reading and getting outside. No spam, no nonsense.</p>
+      <form class="sub" id="newsletter" autocomplete="off" action="https://formsubmit.co/hello@jevangoldsmith.com" method="POST" data-endpoint="https://formsubmit.co/ajax/hello@jevangoldsmith.com">
+        <input type="email" name="email" placeholder="you@example.com" aria-label="Email" required>
+        <button type="submit"><span class="lbl">Subscribe</span><span class="ok">✓ You're in</span></button>
+        <input type="hidden" name="_subject" value="Newsletter signup">
+        <input type="hidden" name="_template" value="table">
+      </form>
+      <div class="sub-note">Check your inbox to confirm.</div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs></svg>
+      <div class="social">
+        <a class="x" href="https://x.com/JevanGoldsmith" rel="noopener" aria-label="X followers"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20Z"/></svg><span>{SOCIAL_X}</span></a>
+        <a class="li" href="https://linkedin.com/in/jevan-goldsmith-7b885a185" rel="noopener" aria-label="LinkedIn followers"><svg viewBox="0 0 24 24"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3h.1c.4-.7 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.6V19Z"/></svg><span>{SOCIAL_LINKEDIN}</span></a>
+        <a class="ig" href="https://instagram.com/jevangoldsmith" rel="noopener" aria-label="Instagram followers"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM21.9 7c-.1-1.6-.4-3-1.6-4.2C19.1 1.6 17.7 1.2 16.1 1.1 14.5 1 9.5 1 7.9 1.1 6.3 1.2 4.9 1.5 3.7 2.7 2.5 3.9 2.1 5.3 2 6.9 2 8.5 2 13.5 2 15.1c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.6 4.2 1.6 1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.6-2.6 1.6-4.2.1-1.6.1-6.6.1-8.1ZM19.8 17.8a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"/></svg><span>{SOCIAL_INSTAGRAM}</span></a>
       </div>
-      {featured && <aside class="featured-essay" aria-label="Featured essay"><p class="eyebrow">A place to begin</p><h2><a href={essayUrl(featured.id)}>{featured.title}</a></h2><p>{essayDescription(featured)}</p><p class="writing-meta">{featured.category} · {readingMinutes(featured)} min read</p><a class="text-link" href={essayUrl(featured.id)}>Read the essay <span aria-hidden="true">→</span></a></aside>}
-      <a class="publication-portrait" href="/about.html" aria-label="About Jevan Goldsmith"><img src="/images/generated/profile/profile-360.jpg" alt="Jevan Goldsmith" width="360" height="393" fetchpriority="high" /></a>
-    </header>
-    <section class="publication-section" aria-labelledby="selected-title">
-      <div class="publication-section-heading"><h2 id="selected-title">Three places to begin</h2><a class="text-link" href="/essays.html">All essays <span aria-hidden="true">→</span></a></div>
-      <EssayPicks />
-    </section>
-    <section class="publication-section" aria-labelledby="recent-title">
-      <div class="publication-section-heading"><h2 id="recent-title">Latest essays</h2><a class="text-link" href="/rss.xml">Follow via RSS</a></div>
-      <ul class="writing-list">{publishedEssays.slice(0, 3).map((essay) => <li><div class="writing-meta"><time datetime={essay.date}>{essayDate(essay.date)}</time><span>{essay.category}</span></div><h3><a href={essayUrl(essay.id)}>{essay.title}</a></h3><p>{essayDescription(essay)}</p></li>)}</ul>
-      <p class="muted">For shorter pieces and practical notes, explore <a href="/updates.html">notes from the work</a>.</p>
-    </section>
-    <NewsletterSignup id="home-signup" source="home-writing" />
-    <section class="publication-section personal-section" aria-labelledby="now-title">
-      <div><p class="eyebrow">Away from the page · {NOW_LAST_UPDATED}</p><h2 id="now-title">What I’m working on</h2>{NOW_SECTIONS.slice(0, 1).map((section) => <><h3>{section.title}</h3><div class="muted" set:html={section.body} /></>)}<a class="text-link" href="/now.html">Read the current update <span aria-hidden="true">→</span></a></div>
-      <div><p class="eyebrow">The rest of the site</p><h2>Follow a curiosity</h2><p class="muted">The books, projects and places behind the writing.</p><div class="reading-links"><a href="/books.html">Reading</a><a href="/projects.html">Projects</a><a href="/adventures.html">Trips</a><a href="/explore.html">Explore everything →</a></div></div>
-    </section>
+    </div>
+  </aside>
+
+  <main class="main">
+    <Chart />
+    <Projects />
   </main>
-</Base>
-<style>
-  .publication-intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding: 1rem 0 3.5rem; }
-  .featured-essay { padding: 2rem; border: 1px solid var(--border-color); border-top: 4px solid #d4b329; background: var(--card-bg, var(--background)); }
-  .featured-essay h2 { font-size: 1.8rem; }
-  .featured-essay h2 a { text-decoration: none; }
-  .featured-essay p { color: var(--text-light); margin: 1rem 0; }
-  .publication-portrait { display: none; width: 190px; justify-self: center; }
-  :global(html[data-mode="personal"]) .publication-portrait { display: block; }
-  :global(html[data-mode="personal"]) .featured-essay { display: none; }
-  .publication-portrait img { width: 100%; height: auto; border-radius: 3px; filter: saturate(.75); }
-  .personal-section { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-  @media (max-width: 680px) { .publication-intro { grid-template-columns: 1fr; padding: 0 0 2rem; gap: 1.5rem; } .featured-essay { padding: 1.5rem; } .personal-section { grid-template-columns: 1fr; gap: 2.5rem; } }
-</style>
+</div>
+
+<Essays />
+
+<Photos />
+
+<footer>
+  <span>© 2026 Jevan Goldsmith</span>
+  <a class="top" href="#"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Back to top</a>
+</footer>
+
+<div class="lb" id="lb">
+  <div class="lb-top"><span id="lbCount"></span><button class="lb-x" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script is:inline>
+// Everything above is server-rendered. This script only wires up interactions.
+const $=s=>document.getElementById(s);
+const fmt=n=>n.toLocaleString('en-US');
+const MONTHS=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const YEARS=['2025','2026','2026','2026','2026','2026','2026','2026','2026','2026','2026','2026'];
+const SITE=[0,63,277,0,54,727,32,1,70,19,0,0], APP=[0,0,0,0,0,0,0,0,8,16,0,1];
+let mode='all',showApp=true;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1600)}
+
+// chart
+const niceMax=v=>[50,100,250,500,750,1000].find(x=>x>=v)||Math.ceil(v/250)*250;
+function chart(){
+  const s=SITE.map(v=>mode==='app'?0:v), a=APP.map(v=>(mode==='site'||!showApp)?0:v), t=s.map((v,i)=>v+a[i]), max=niceMax(Math.max(...t,1));
+  $('yaxis').innerHTML=[max,max/2,0].map(v=>`<span style="top:${(1-v/max)*100}%">${fmt(v)}</span>`).join('');
+  $('bars').querySelectorAll('.grid-l').forEach((g,i)=>g.style.top=(i*50)+'%');
+  $('bars').querySelectorAll('.col').forEach((c,i)=>{const [A,S]=c.querySelectorAll('.seg');
+    S.style.height=s[i]/max*100+'%';A.style.height=a[i]/max*100+'%';
+    S.classList.toggle('min',s[i]>0);A.classList.toggle('min',a[i]>0);
+    c.querySelector('.tip').innerHTML=`<b>${MONTHS[i]} ${YEARS[i]}</b><br>${fmt(t[i])} commits${a[i]?`<br><i>${fmt(s[i])} site · ${fmt(a[i])} app</i>`:''}`});
+  $('total').textContent=fmt(t.reduce((x,y)=>x+y,0));
+}
+const sel=$('sel');
+sel.querySelector('.select-btn').onclick=e=>{e.stopPropagation();sel.classList.toggle('open')};
+document.addEventListener('click',()=>sel.classList.remove('open'));
+sel.querySelectorAll('.menu button').forEach(b=>b.onclick=()=>{sel.querySelectorAll('.menu button').forEach(x=>x.classList.toggle('on',x===b));mode=b.dataset.v;$('selLbl').textContent=b.firstChild.textContent;$('chk').classList.toggle('off',mode!=='all');chart()});
+$('chk').onclick=e=>{e.preventDefault();if(mode!=='all')return;showApp=!showApp;$('chk').classList.toggle('on',showApp);chart()};
+
+// misc
+document.querySelectorAll('a[href="#newsletter"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('newsletter').querySelector('input').focus({preventScroll:true}),350)));
+$('newsletter').onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target, btn=form.querySelector('button[type="submit"]');
+  btn.disabled=true;
+  try{
+    const res=await fetch(form.dataset.endpoint,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+    if(!res.ok)throw new Error('subscribe failed');
+    form.classList.add('done');
+    form.querySelector('input[type="email"]').blur();
+  }catch(_){
+    toast('That did not go through. Email hello@jevangoldsmith.com');
+  }finally{btn.disabled=false}
+};
+document.querySelectorAll('.proj[href="#"]').forEach(p=>p.onclick=e=>{e.preventDefault();toast('Project page link goes here')});
+
+// photo filters: toggle hidden, CSS reflows instantly
+const figs=[...$('jg').children];
+$('chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;
+  $('chips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+  figs.forEach(f=>f.hidden=!(c.dataset.f==='all'||f.dataset.f===c.dataset.f))};
+
+// lightbox: shows the already-loaded thumbnail at once, swaps to full size when ready
+const full=f=>f.dataset.full, cache={};
+function warm(f){if(f&&!cache[full(f)]){const i=new Image();i.decoding='async';i.src=full(f);cache[full(f)]=i}}
+let L=[],I=0;
+function show(i){I=(i+L.length)%L.length;const f=L[I],img=$('lbImg'),thumb=f.querySelector('img');
+  img.src=thumb.currentSrc||thumb.src;const big=cache[full(f)]||(warm(f),cache[full(f)]);
+  const swap=()=>{if(L[I]===f)img.src=big.src};big.complete?swap():big.onload=swap;
+  $('lbCount').textContent=`${I+1} / ${L.length}`;$('lbCap').innerHTML=f.querySelector('figcaption').innerHTML;
+  warm(L[(I+1)%L.length]);warm(L[(I-1+L.length)%L.length])}
+$('jg').addEventListener('pointerover',e=>{const f=e.target.closest('.ph');if(f)warm(f)});
+$('jg').onclick=e=>{const f=e.target.closest('.ph');if(!f)return;L=figs.filter(x=>!x.hidden);$('lb').classList.add('open');document.body.style.overflow='hidden';show(L.indexOf(f))};
+function close(){$('lb').classList.remove('open');document.body.style.overflow=''}
+$('lbX').onclick=close;$('lbPrev').onclick=()=>show(I-1);$('lbNext').onclick=()=>show(I+1);
+$('lbStage').onclick=e=>{if(e.target.id==='lbStage')close()};
+addEventListener('keydown',e=>{if(!$('lb').classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(I-1);if(e.key==='ArrowRight')show(I+1)});
+let tx=0;$('lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(I+(d<0?1:-1))});
+</script>
+<script type="speculationrules" is:inline>{"prerender":[{"source":"document","where":{"href_matches":"/essays/*"},"eagerness":"moderate"}]}</script>
+<script is:inline>
+// Fallback warm-up where speculation rules aren't supported: fetch the essay on hover or touch so the click is instant.
+{const done=new Set();const warm=e=>{const a=e.target.closest&&e.target.closest('a.essay');if(!a||done.has(a.href))return;done.add(a.href);const l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)};addEventListener('pointerover',warm,{passive:true});addEventListener('touchstart',warm,{passive:true});}
+</script>
+</body>
+</html>

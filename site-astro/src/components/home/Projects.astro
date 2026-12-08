@@ -1,0 +1,47 @@
+---
+import { PROJECT_COUNT, TRIDENT_VERSION, SESH_LOGO, TRIDENT_WEEKLY, SESH_WEEKLY, sparkPath } from '../../lib/home-data';
+
+const tridentPath = sparkPath(TRIDENT_WEEKLY);
+const seshPath = sparkPath(SESH_WEEKLY);
+---
+
+<div class="sec-h" id="building"><h2>What I'm building</h2><span class="ct">{PROJECT_COUNT}</span></div>
+<div class="grid">
+  <a class="card proj" href="#">
+    <div class="proj-h">
+      <div class="logo" style="background:#f59e0b"><svg viewBox="0 0 24 24" fill="#1a1205"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="18" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="5.5" rx="2.1" ry="2.7"/><ellipse cx="14.5" cy="5.5" rx="2.1" ry="2.7"/><path d="M12 11.5c-3.2 0-6 4.6-6 6.6 0 1.7 1.4 2.4 3 2.4 1.1 0 2-.5 3-.5s1.9.5 3 .5c1.6 0 3-.7 3-2.4 0-2-2.8-6.6-6-6.6Z"/></svg></div>
+      <h3>Pet Food Factory</h3><span class="pill"><i class="dot" style="background:#f59e0b"></i>Starting</span>
+    </div>
+    <p>Building a pet food factory from scratch in Queensland. Site, suppliers, recipes, then the first batch.</p>
+    <div class="stages">
+      <div class="stage cur"><div class="bar"><i style="width:100%"></i></div><span>Plan</span></div>
+      <div class="stage cur"><div class="bar"><i style="width:35%"></i></div><span>Build</span></div>
+      <div class="stage"><div class="bar"><i style="width:0"></i></div><span>First batch</span></div>
+      <div class="stage"><div class="bar"><i style="width:0"></i></div><span>Sell</span></div>
+    </div>
+  </a>
+  <a class="card proj" href="#">
+    <div class="proj-h">
+      <div class="logo img"><svg viewBox="32 32 960 960" aria-hidden="true"><rect x="32" y="32" width="960" height="960" rx="216" fill="#000"/><g fill="#fff"><path d="M512 170 572 278 538 262V812Q538 838 512 838Q486 838 486 812V262L452 278Z"/><path d="M282 230 374 320 334 311 345 402Q354 484 490 491L490 547Q304 540 292 414L281 325 240 345Z"/><path d="M742 230 650 320 690 311 679 402Q670 484 534 491L534 547Q720 540 732 414L743 325 784 345Z"/></g></svg></div>
+      <h3>Trident</h3><span class="pill">{TRIDENT_VERSION}</span>
+    </div>
+    <p>My Mac browser and workspace for finishing work, learning and choosing where my attention goes.</p>
+    <svg class="spark" viewBox="0 0 500 96" preserveAspectRatio="none" aria-hidden="true"><path d={`${tridentPath}L500 96L0 96Z`} fill="rgba(255,255,255,.06)"/><path class="l" d={tridentPath} vector-effect="non-scaling-stroke"/></svg>
+  </a>
+  <a class="card proj" href="#">
+    <div class="proj-h">
+      <div class="logo img"><img src={SESH_LOGO} width="48" height="48" alt=""></div>
+      <h3>Sesh</h3><span class="pill"><i class="dot" style="background:#22c55e"></i>New</span>
+    </div>
+    <p>Trident's music player, split out into its own Mac app.</p>
+    <svg class="spark" viewBox="0 0 500 96" preserveAspectRatio="none" aria-hidden="true"><path d={`${seshPath}L500 96L0 96Z`} fill="rgba(255,255,255,.06)"/><path class="l" d={seshPath} vector-effect="non-scaling-stroke"/></svg>
+  </a>
+  <a class="card proj" href="#newsletter">
+    <div class="proj-h">
+      <div class="logo" style="background:#2563eb"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 11.5 20.5 4l-3.2 16-5.6-4.3-2.7 2.6.3-4.1 7.6-7-9.5 6L3 11.5Z"/></svg></div>
+      <h3>Newsletter</h3><span class="pill">Monthly</span>
+    </div>
+    <p>One email a month. What I'm building, reading and learning, before it goes anywhere else.</p>
+    <div class="proj-cta">Join the list <kbd>→</kbd></div>
+  </a>
+</div>

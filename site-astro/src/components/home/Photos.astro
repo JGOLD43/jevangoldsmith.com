@@ -1,0 +1,25 @@
+---
+import photos from '../../data/redesign-photos.json';
+import type { Photo } from '../../lib/home-data';
+
+const items = photos as Photo[];
+---
+
+<section class="photos" id="photos">
+  <div class="ph-head">
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="vn">Vietnam</button>
+      <button class="chip" data-f="syd">Sydney</button>
+      <button class="chip" data-f="ayr">North Queensland</button>
+      <button class="chip" data-f="more">More trips</button>
+    </div>
+  </div>
+  <div class="jg" id="jg">{items.map((p) => {
+    const r = (p.w / p.h).toFixed(4);
+    const h = Math.round((640 * p.h) / p.w);
+    return (
+      <figure class="ph" data-f={p.f} data-full={`/redesign/p/${p.id}-1600.avif`} style={`--r:${r};--c:${p.c}`}><img src={`/redesign/p/${p.id}-640.avif`} srcset={`/redesign/p/${p.id}-640.avif 640w, /redesign/p/${p.id}-1024.avif 1024w`} sizes="(max-width:700px) 50vw, 300px" width="640" height={h} alt={p.cap} loading="lazy" decoding="async"/><figcaption>{p.cap}<span>{p.place}</span></figcaption></figure>
+    );
+  })}</div>
+</section>

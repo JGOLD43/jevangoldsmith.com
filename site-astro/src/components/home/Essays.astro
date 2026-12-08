@@ -1,0 +1,12 @@
+---
+import { essayRows } from '../../lib/home-data';
+---
+
+<section class="essays-sec" id="essays">
+  <div class="es-in">
+  <h2 class="es-h">Essays</h2>
+  <nav class="essays" aria-label="Essays">{essayRows.map((e) => (
+    <a class="essay" href={`/essays/${e.id}`}><span class="e-t" style={`view-transition-name:t-${e.id}`}>{e.title}</span></a>
+  ))}</nav>
+  </div>
+</section>
