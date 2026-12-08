@@ -42,7 +42,8 @@ const dateLabel = formatUsDate(essay.date);
 const description = subtitle || paragraphs[0].slice(0, 150);
 const bodyHtml = renderEssayBody(paragraphs);
 
-const shareUrl = `https://jevangoldsmith.com/essays/${essayId}`;
+const shareUrl = `https://jevangoldsmith.com/essays/${essayId}.html`;
+const pageTitle = `${title} · Jevan Goldsmith`;
 const xShareUrl = `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(shareUrl)}`;
 const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
 const showNext = next.id !== essayId;
@@ -55,11 +56,12 @@ const schema = { '@context': 'https://schema.org', '@type': 'BlogPosting', '@id'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Jevan Goldsmith</title>
+<title>{pageTitle}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={shareUrl}>
 <meta property="og:type" content="article">
-<meta property="og:title" content={title}>
+<meta property="og:title" content={pageTitle}>
+<meta name="twitter:title" content={pageTitle}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={shareUrl}>
 <meta property="og:image" content={ogImage}>

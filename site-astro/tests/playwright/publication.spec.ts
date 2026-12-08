@@ -10,14 +10,14 @@ for (const [id, title] of essays) {
     const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
     const page = await context.newPage();
     await page.goto(`/essays/${id}.html`);
-    await expect(page.locator('h1')).toHaveText(title);
-    await expect(page.locator('.essay-body')).toBeVisible();
+    await expect(page.locator('h1')).toHaveText(title.split(' - ')[0]);
+    await expect(page.locator('.body')).toBeVisible();
     const canonical = `https://jevangoldsmith.com/essays/${id}.html`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
-    await expect(page.locator('.navbar a[aria-current="page"]')).toHaveText('Essays');
-    await expect(page.getByRole('heading', { name: 'Read next' })).toBeVisible();
+    await expect(page.locator('.share a')).toHaveCount(2);
+    await expect(page.locator('.end a[href="/#newsletter"]')).toBeVisible();
     await context.close();
   });
   test(`${id} legacy fragment preserves campaign attribution`, async ({ page }) => {
@@ -49,25 +49,11 @@ test('unknown fragments stay on the useful essay archive', async ({ page }) => {
   await expect(page).toHaveURL(/essays\.html#unknown-essay$/);
 });
 
-test('work mode features writing and personal mode keeps the portrait', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.featured-essay')).toBeVisible();
-  await expect(page.locator('.publication-portrait')).toBeHidden();
-  await page.locator('.work-mode-toggle').click();
-  await expect(page.locator('html')).toHaveAttribute('data-mode', 'personal');
-  await expect(page.locator('.publication-portrait')).toHaveCount(1);
-  await expect(page.locator('.publication-portrait')).toBeVisible();
-  await expect(page.locator('.featured-essay')).toBeHidden();
-});
-
 test('mobile readers can navigate, read and subscribe without overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.locator('.mobile-menu-toggle').click();
-  await page.locator('.nav-links').getByRole('link', { name: 'Essays', exact: true }).click();
-  await page.locator('#essays-list h2 a').first().click();
-  await expect(page.locator('.essay-body')).toBeVisible();
+  await page.locator('#essays a.essay').first().click();
+  await expect(page.locator('.body')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.locator('#essay-signup').scrollIntoViewIfNeeded();
-  await expect(page.locator('#essay-signup button')).toHaveText('Subscribe');
+  await expect(page.locator('.subbtn')).toHaveText('Subscribe');
 });

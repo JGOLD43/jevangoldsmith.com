@@ -32,7 +32,7 @@ const CHECKS = [
   },
   {
     url: '/',
-    must: ['</footer>', 'href="/books.html"', 'href="/adventures.html"'],
+    must: ['</footer>', 'id="essays"', 'href="/essays/', 'id="newsletter"', 'id="photos"'],
     mustNot: ['<<', '>>']
   },
   {
