@@ -46,6 +46,8 @@ const shareUrl = `https://jevangoldsmith.com/essays/${essayId}`;
 const xShareUrl = `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(shareUrl)}`;
 const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
 const showNext = next.id !== essayId;
+const ogImage = `https://jevangoldsmith.com/images/essays/${encodeURIComponent(essayId)}.png`;
+const schema = { '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${shareUrl}#article`, mainEntityOfPage: shareUrl, headline: title, description, datePublished: essay.date, dateModified: essay.updatedAt || essay.date, author: { '@type': 'Person', name: 'Jevan Goldsmith', url: 'https://jevangoldsmith.com/' }, image: ogImage, inLanguage: 'en' };
 ---
 
 <!doctype html>
@@ -55,6 +57,15 @@ const showNext = next.id !== essayId;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Jevan Goldsmith</title>
 <meta name="description" content={description}>
+<link rel="canonical" href={shareUrl}>
+<meta property="og:type" content="article">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={shareUrl}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content={essay.date}>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
 <style is:inline>
 @view-transition{navigation:auto}
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}

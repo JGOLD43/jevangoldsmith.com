@@ -116,7 +116,10 @@ for (const [rel, max] of Object.entries(RUNTIME_JSON_BUDGETS)) {
   if (fs.existsSync(indexHtml)) {
     const text = fs.readFileSync(indexHtml, 'utf8');
     const headBlock = text.split('</head>')[0] || '';
-    if (!/document\.documentElement\.setAttribute\('data-theme'/.test(headBlock)) {
+    // The redesigned home page is dark-only (no theme toggle), so the guard
+    // only applies while the page still reads a data-theme preference.
+    const themeable = /data-theme/.test(text);
+    if (themeable && !/document\.documentElement\.setAttribute\('data-theme'/.test(headBlock)) {
       fail('Theme guard no longer inline in <head> — risk of dark-mode flash');
     }
   }
